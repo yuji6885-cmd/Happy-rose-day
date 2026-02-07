@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Rose Day ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow: hidden;
+      color: #fff;
+    }
+
+    body.night {
+      background: linear-gradient(135deg, #120014, #2b001e);
+    }
+
+    .toggle {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      z-index: 1000;
+      font-size: 0.9rem;
+    }
+
+    .container {
+      display: flex;
+      width: 1000vw;
+      height: 100vh;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    section {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .card {
+      max-width: 720px;
+      background: rgba(0,0,0,0.55);
+      padding: 45px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      animation: floatIn 1s ease;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      color: #ffd6e8;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: #ffe9f2;
+    }
+
+    .controls {
+      position: fixed;
+      bottom: 20px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      z-index: 1000;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .rose {
+      position: fixed;
+      top: -40px;
+      font-size: 22px;
+      animation: fall linear infinite;
+      opacity: 0.9;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(40px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="toggle" onclick="toggleNight()">🌙 Night</div>
+
+<div class="container" id="container">
+
+  <section><div class="card">
+    <h1>🌹 Happy Rose Day My Girl</h1>
+    <p>Today is Rose Day, but every day feels like a rose because of you. You walked into my life and everything became softer, warmer, and brighter.</p>
+  </div></section>
+
+  <section><div class="card">
+    <h1>🌸 You Are My Favorite Feeling</h1>
+    <p>My girl, you are my peace, my comfort, my smile. Loving you feels natural, like breathing.</p>
+  </div></section>
+
+  <section><div class="card">
+    <h1>🌹 A Rose for Every Smile</h1>
+    <p>If I could give you a rose for every smile, the whole world would turn into a garden.</p>
+  </div></section>
+
+  <section><div class="card">
+    <h1>🌸 My Safe Place</h1>
+    <p>With you, I feel safe to be myself. You understand me without words.</p>
+  </div></section>
+
+  <section><div class="card">
+    <h1>🌹 My Wife in My Heart</h1>
+    <p>I call you my wife because my heart already chose you as home.</p>
+  </div></section>
+
+  <section><div class="card">
+    <h1>🌸 Through Every Season</h1>
+    <p>No matter the season or situation, I want to walk beside you.</p>
+  </div></section>
+
+  <section><div class="card">
+    <h1>🌹 Thank You for Being You</h1>
+    <p>Thank you for your love, patience, and kindness.</p>
+  </div></section>
+
+  <section><div class="card">
+    <h1>🌸 A Future With You</h1>
+    <p>Every dream I see has you in it, my girl, my wife.</p>
+  </div></section>
+
+  <section><div class="card">
+    <h1>🌹 Forever Kind of Love</h1>
+    <p>This is not just a Rose Day wish. This is a forever feeling.</p>
+  </div></section>
+
+  <section><div class="card">
+    <h1>🌸 Always Yours</h1>
+    <p>You are my today, my tomorrow, and my forever. Always.</p>
+  </div></section>
+
+</div>
+
+<div class="controls">
+  <button onclick="prev()">⬅ Swipe</button>
+  <button onclick="next()">Swipe ➡</button>
+</div>
+
+<script>
+  let index = 0;
+  const container = document.getElementById("container");
+  const total = 10;
+
+  function update() {
+    container.style.transform = `translateX(-${index * 100}vw)`;
+  }
+
+  function next() {
+    if (index < total - 1) { index++; update(); }
+  }
+
+  function prev() {
+    if (index > 0) { index--; update(); }
+  }
+
+  let startX = 0;
+  document.addEventListener("touchstart", e => startX = e.touches[0].clientX);
+  document.addEventListener("touchend", e => {
+    let endX = e.changedTouches[0].clientX;
+    if (startX - endX > 50) next();
+    if (endX - startX > 50) prev();
+  });
+
+  function toggleNight() {
+    document.body.classList.toggle("night");
+  }
+
+  const roses = ["🌹","🌸","❤️"];
+  for (let i = 0; i < 35; i++) {
+    const r = document.createElement("div");
+    r.className = "rose";
+    r.innerText = roses[Math.floor(Math.random() * roses.length)];
+    r.style.left = Math.random() * 100 + "vw";
+    r.style.animationDuration = 6 + Math.random() * 6 + "s";
+    r.style.fontSize = 18 + Math.random() * 18 + "px";
+    document.body.appendChild(r);
+  }
+</script>
+
+</body>
+</html>
